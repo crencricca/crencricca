@@ -18,7 +18,7 @@ export default function PlainResume() {
         <article className={styles.plain}>
             <h1>{resume.name}</h1>
             <p>{resume.tagline} {resume.bio}</p>
-            <p>{resume.location} {[links.linkedin, links.github, links.site].map(href => <React.Fragment key={href}><a href={href}>{short(href)}</a> </React.Fragment>)}</p>
+            <p>{resume.location} {[links.linkedin, links.github, links.site].map(href => <a key={href} href={href}>{short(href)}</a>)}</p>
             <h2>Experience</h2>
             {resume.experience.map(role => (
                 <Item key={role.org} title={`${role.title}, ${role.org}`} aside={formatRange(role.start, role.end)}>
