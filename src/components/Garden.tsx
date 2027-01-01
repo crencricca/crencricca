@@ -39,7 +39,7 @@ export default function Garden() {
             </ul>
             <ul ref={bed} className={styles.bed}>
                 {resume.projects.map((project, i) => (
-                    <li key={project.slug} data-tier={project.tier}>
+                    <li key={project.slug}>
                         <button
                             type="button"
                             aria-haspopup="dialog"

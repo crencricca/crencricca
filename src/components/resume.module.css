@@ -169,13 +169,6 @@
 	color: var(--muted);
 }
 
-.links {
-	display: flex;
-	gap: 1.75rem;
-	margin-top: 1.5rem;
-	font-weight: 600;
-}
-
 .cue {
 	align-self: center;
 	padding: 0.45rem 1.4rem;
