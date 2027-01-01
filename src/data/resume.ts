@@ -34,7 +34,7 @@ export const resume: {
     bio: string,
     location: string,
     lastUpdated: string,
-    links: { linkedin: string, github: string, pdf: string, site: string },
+    links: { linkedin: string, github: string, site: string },
     experience: Role[],
     education: { school: string, degree: string, years: string },
     roots: Role[],
@@ -49,7 +49,6 @@ export const resume: {
     links: {
         linkedin: 'https://www.linkedin.com/in/catierencricca/',
         github: 'https://github.com/crencricca',
-        pdf: 'https://drive.google.com/file/d/1wLjwqueyCvpkhlvYwRD-UM26ngoiqsyk/view?usp=sharing',
         site: 'https://heycatie.vercel.app',
     },
     experience: [
