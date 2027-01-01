@@ -1,13 +1,10 @@
 'use client'
 
 import Image from "next/image";
-import localFont from "next/font/local";
 import React from "react";
 import styles from "./resume.module.css";
 import { resume, type Project } from "@/data/resume";
 import { Plant, Seed } from "./art";
-
-const w95 = localFont({ src: './fonts/w95fa.woff2', preload: false });
 
 // 'Tailwind CSS' counts as CSS, but 'React Native' doesn't count as React
 const uses = (project: Project, skill: string) => project.stack.some(tool => tool === skill || tool.endsWith(` ${skill}`));
@@ -48,7 +45,7 @@ export default function Garden() {
             </ul>
             <dialog
                 ref={dialog}
-                className={open?.cardStyle === 'win95' ? `${styles.card} ${styles.win95} ${w95.className}` : styles.card}
+                className={styles.card}
                 aria-labelledby="card-title"
                 onClick={e => e.target === e.currentTarget && e.currentTarget.close()}
             >
