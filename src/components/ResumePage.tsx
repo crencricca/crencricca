@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Concert_One, Dosis } from "next/font/google";
 import React from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import styles from "@/components/resume.module.css";
 import { formatMonth, formatRange, resume } from "@/data/resume";
-import { CloudShape, GitHubIcon, LinkedInIcon, RootLines, SketchDefs, SoilCritters } from "@/components/art";
+import { CloudShape, RootLines, SketchDefs, SoilCritters } from "@/components/art";
 import Garden from "@/components/Garden";
 import PlainResume from "@/components/PlainResume";
 import Toggle from "@/components/Toggle";
@@ -58,8 +59,8 @@ export default function ResumePage() {
                     <span>{resume.name}</span>
                 </a>
                 <nav aria-label="Main">
-                    <a href={links.linkedin} aria-label="LinkedIn" title="LinkedIn"><LinkedInIcon /></a>
-                    <a href={links.github} aria-label="GitHub" title="GitHub"><GitHubIcon /></a>
+                    <a href={links.linkedin} aria-label="LinkedIn" title="LinkedIn"><FaLinkedin size={22} aria-hidden /></a>
+                    <a href={links.github} aria-label="GitHub" title="GitHub"><FaGithub size={22} aria-hidden /></a>
                     <Toggle name="view" value="plain" label="Plain view" activeLabel="Garden view" />
                 </nav>
             </header>
