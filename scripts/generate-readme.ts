@@ -70,9 +70,10 @@ const svg = (l: Layout) => {
 };
 
 const cell = (project: Project) => {
-    const href = project.links[0].href;
-    const image = project.media ? `<a href="${href}"><img src="${SITE}/projects/${project.media.file}" alt="${esc(project.media.alt)}" width="100%"></a><br>` : '';
-    return `<td width="50%" valign="top">${image}<b><a href="${href}">${esc(project.name)}</a></b>${project.growing ? ' <sub>🌱 growing</sub>' : ''}<br>${esc(project.oneLiner)}</td>`;
+    const href = project.links[0]?.href;
+    const linked = (html: string) => href ? `<a href="${href}">${html}</a>` : html;
+    const image = project.media ? `${linked(`<img src="${SITE}/projects/${project.media.file}" alt="${esc(project.media.alt)}" width="100%">`)}<br>` : '';
+    return `<td width="50%" valign="top">${image}<b>${linked(esc(project.name))}</b>${project.growing ? ' <sub>🌱 growing</sub>' : ''}<br>${esc(project.oneLiner)}</td>`;
 };
 
 const featured = resume.projects.filter(project => project.tier !== 'sprout');
@@ -97,7 +98,7 @@ ${rows.join('\n')}
 </table>
 
 Also sprouting:
-${resume.projects.filter(project => project.tier === 'sprout').map(project => `- [${project.name}](${project.links[0].href}) · ${project.oneLiner}`).join('\n')}
+${resume.projects.filter(project => project.tier === 'sprout').map(project => `- ${project.links[0] ? `[${project.name}](${project.links[0].href})` : project.name} · ${project.oneLiner}`).join('\n')}
 
 ### [Explore the interactive resume →](${SITE})
 

@@ -29,7 +29,7 @@ export default function PlainResume() {
             {resume.projects.map(project => (
                 <Item key={project.slug} title={project.growing ? `${project.name} (in progress)` : project.name} aside={project.stack.join(', ')}>
                     <p>{project.oneLiner}</p>
-                    <p>{project.links.map(link => <a key={link.href} href={link.href}>{short(link.href)}</a>)}</p>
+                    {project.links.length > 0 && <p>{project.links.map(link => <a key={link.href} href={link.href}>{short(link.href)}</a>)}</p>}
                 </Item>
             ))}
             <h2>Skills</h2>

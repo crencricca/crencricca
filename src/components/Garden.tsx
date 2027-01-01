@@ -64,7 +64,7 @@ export default function Garden() {
                         {open.growing && <p className={styles.badge}>Still growing · in progress</p>}
                         <p>{open.oneLiner}</p>
                         <ul className={styles.tags} aria-label="Built with">{open.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
-                        <p>{open.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</p>
+                        {open.links.length > 0 && <p>{open.links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</p>}
                     </div>
                 )}
             </dialog>
