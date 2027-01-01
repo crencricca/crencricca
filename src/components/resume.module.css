@@ -642,7 +642,7 @@
 		animation-range: entry 0% cover 30%;
 	}
 
-	.roots path {
+	.roots > svg path {
 		stroke-dasharray: 1;
 		animation: draw linear both;
 		animation-timeline: view();
