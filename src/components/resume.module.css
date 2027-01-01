@@ -27,8 +27,7 @@
 }
 
 .hero a,
-.card a,
-.plain a {
+.card a {
 	text-decoration: underline 1px var(--color-accent);
 	text-underline-offset: 4px;
 }
@@ -38,8 +37,7 @@
 	text-decoration-color: currentColor;
 }
 
-.card a,
-.plain a {
+.card a {
 	margin-right: 1.5rem;
 }
 
@@ -601,11 +599,6 @@
 	color: var(--muted);
 }
 
-/* Lets a row of links wrap between links */
-.plain a {
-	display: inline-block;
-}
-
 .plain h2 {
 	margin: 2rem 0 0.75rem;
 	font-weight: normal;
@@ -623,6 +616,29 @@
 .plain h3 span {
 	font-weight: normal;
 	color: var(--muted);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.4rem;
+}
+
+.action {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.1rem 0.7rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	border: 1.5px solid;
+	border-radius: 999px;
+}
+
+.action:hover {
+	color: #fff;
+	background: var(--ink);
 }
 
 @keyframes float {
