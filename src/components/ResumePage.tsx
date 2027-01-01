@@ -7,6 +7,7 @@ import styles from "@/components/resume.module.css";
 import { formatMonth, formatRange, resume } from "@/data/resume";
 import { CloudShape, RootLines, SketchDefs, SoilCritters } from "@/components/art";
 import Garden from "@/components/Garden";
+import Header from "@/components/Header";
 import PlainResume from "@/components/PlainResume";
 import Toggle from "@/components/Toggle";
 
@@ -53,7 +54,7 @@ export default function ResumePage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: WEBSITE_SCHEMA }} />
             <script dangerouslySetInnerHTML={{ __html: RESTORE_PREFERENCES }} />
             <SketchDefs />
-            <header className={styles.header}>
+            <Header>
                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <Link> wouldn't scroll to the top when already on this page */}
                 <a href="/" className={styles.home}>
                     <svg aria-hidden="true" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M620-520q25 0 42.5-17.5T680-580q0-25-17.5-42.5T620-640q-25 0-42.5 17.5T560-580q0 25 17.5 42.5T620-520Zm-280 0q25 0 42.5-17.5T400-580q0-25-17.5-42.5T340-640q-25 0-42.5 17.5T280-580q0 25 17.5 42.5T340-520Zm140 260q68 0 123.5-38.5T684-400h-66q-22 37-58.5 58.5T480-320q-43 0-79.5-21.5T342-400h-66q25 63 80.5 101.5T480-260Zm0 180q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z" /></svg>
@@ -64,7 +65,7 @@ export default function ResumePage() {
                     <a href={links.github} aria-label="GitHub" title="GitHub"><FaGithub size={22} aria-hidden /></a>
                     <Toggle name="view" value="plain" label="Plain view" activeLabel="Garden view" />
                 </nav>
-            </header>
+            </Header>
             <main>
                 <div className={styles.scene}>
                     <section className={styles.sky} aria-labelledby="name">
