@@ -41,15 +41,30 @@
 	margin-right: 1.5rem;
 }
 
-/* Stays put on scroll; the tint matches the top of the sky, so it only shows once the page moves */
+/* Stays put on scroll, tinted to match the section behind it (see Header) */
 .header {
+	--tint: var(--sky-top);
 	position: fixed;
 	inset: 0 0 auto;
 	z-index: 1;
 	justify-content: space-between;
 	padding: 1.25rem var(--gutter);
-	background: color-mix(in srgb, var(--sky-top) 90%, transparent);
+	background: color-mix(in srgb, var(--tint) 90%, transparent);
 	backdrop-filter: blur(8px);
+	transition: background-color 0.3s, color 0.3s;
+}
+
+.header[data-section="experience"] {
+	--tint: #deebf6;
+}
+
+.header[data-section="projects"] {
+	--tint: #f6fafd;
+}
+
+.header[data-section="education"] {
+	--tint: #4b3224;
+	color: #f3e6d4;
 }
 
 /* Keeps section links and keyboard focus clear of the header */
@@ -592,7 +607,8 @@
 }
 
 :global(html[data-view="plain"]) .header {
-	background: rgb(255 255 255 / 0.9);
+	--tint: #fff;
+	color: inherit;
 }
 
 :global(html[data-view="plain"]) .footer {
