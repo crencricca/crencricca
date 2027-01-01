@@ -13,6 +13,7 @@ export default function Toggle({ name, value, label, activeLabel }: { name: stri
         setOn(next);
         if (next) document.documentElement.dataset[name] = value;
         else delete document.documentElement.dataset[name];
+        if (name === 'view') window.scrollTo({ top: 0, behavior: 'instant' }); // the views don't line up
         try {
             if (next) localStorage.setItem(`catie:${name}`, value);
             else localStorage.removeItem(`catie:${name}`);
