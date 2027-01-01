@@ -9,11 +9,23 @@ import { Plant, Seed } from "./art";
 // 'Tailwind CSS' counts as CSS, but 'React Native' doesn't count as React
 const uses = (project: Project, skill: string) => project.stack.some(tool => tool === skill || tool.endsWith(` ${skill}`));
 
+// Eager, because the browser's own lazy loading would wait for the card to open
+const Screenshot = ({ file, alt }: NonNullable<Project['media']>) => <Image src={`/projects/${file}`} alt={alt} fill sizes="620px" loading="eager" />;
+
 // Projects as plants; skills float above as seeds and stir when a project using them is hovered
 export default function Garden() {
     const [hovered, setHovered] = React.useState<Project>();
     const [open, setOpen] = React.useState<Project>();
+    const [near, setNear] = React.useState(false);
+    const bed = React.useRef<HTMLUListElement>(null);
     const dialog = React.useRef<HTMLDialogElement>(null);
+
+    // Fetch the screenshots once the flowers are close, so they're ready before a card opens
+    React.useEffect(() => {
+        const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '400px' });
+        observer.observe(bed.current!);
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <section id="projects" className={styles.garden} aria-labelledby="projects-title">
@@ -25,7 +37,7 @@ export default function Garden() {
                     </li>
                 ))}
             </ul>
-            <ul className={styles.bed}>
+            <ul ref={bed} className={styles.bed}>
                 {resume.projects.map((project, i) => (
                     <li key={project.slug} data-tier={project.tier}>
                         <button
@@ -43,6 +55,7 @@ export default function Garden() {
                     </li>
                 ))}
             </ul>
+            {near && <div hidden>{resume.projects.map(({ slug, media }) => media && <Screenshot key={slug} {...media} />)}</div>}
             <dialog
                 ref={dialog}
                 className={styles.card}
@@ -56,7 +69,7 @@ export default function Garden() {
                             <button type="button" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
                         </header>
                         {open.media
-                            ? <div className={styles.media}><Image src={`/projects/${open.media.file}`} alt={open.media.alt} fill sizes="620px" /></div>
+                            ? <div className={styles.media}><Screenshot {...open.media} /></div>
                             : <p className={styles.media}>Screenshots coming soon</p>}
                         {open.growing && <p className={styles.badge}>Still growing · in progress</p>}
                         <p>{open.oneLiner}</p>
