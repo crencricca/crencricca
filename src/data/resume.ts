@@ -19,7 +19,6 @@ export type Project = {
     links: { label: string, href: string }[],
     tier: 'featured' | 'regular' | 'sprout',
     growing?: boolean,
-    cardStyle?: 'win95',
     media?: { file: string, alt: string }, // file in public/projects/
 }
 
@@ -95,7 +94,6 @@ export const resume: {
             links: [{ label: 'GitHub', href: 'https://github.com/crencricca/Wish-You-Were-Here' }],
             tier: 'featured',
             growing: true,
-            cardStyle: 'win95',
         },
         {
             slug: 'localhost',
