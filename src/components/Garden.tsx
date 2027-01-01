@@ -29,7 +29,7 @@ export default function Garden() {
 
     return (
         <section id="projects" className={styles.garden} aria-labelledby="projects-title">
-            <h2 id="projects-title">Projects<span>~ skills on the breeze, projects in the garden ~</span></h2>
+            <h2 id="projects-title">Projects <span>~ skills on the breeze, projects in the garden ~</span></h2>
             <ul className={styles.seeds} aria-label="Skills">
                 {resume.skills.map((skill, i) => (
                     <li key={skill} data-stirred={(hovered && uses(hovered, skill)) || undefined} style={{ '--i': i } as React.CSSProperties}>

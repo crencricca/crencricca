@@ -6,7 +6,7 @@ const short = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').replace
 
 const Item = ({ title, aside, children }: { title: string, aside: string, children?: React.ReactNode }) => (
     <>
-        <h3>{title}<span>{aside}</span></h3>
+        <h3>{title} <span>{aside}</span></h3>
         {children}
     </>
 );

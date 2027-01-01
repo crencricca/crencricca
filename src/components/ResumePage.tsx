@@ -14,13 +14,13 @@ const titleFont = Concert_One({ subsets: ['latin'], weight: '400', variable: '--
 const bodyFont = Dosis({ subsets: ['latin'], variable: '--font-body' });
 
 export const metadata: Metadata = {
-    description: `${resume.tagline} ${resume.bio}`,
-    openGraph: { title: resume.name, siteName: resume.name, description: resume.tagline, type: 'profile', images: '/opengraph-image.png' },
+    alternates: { canonical: '/' },
+    openGraph: { title: resume.name, siteName: resume.name, description: resume.tagline, type: 'profile', url: '/', images: '/opengraph-image.png' },
     twitter: { card: 'summary_large_image' },
 };
 
-// Tells Google the site name to show in search results instead of "Vercel"
-const WEBSITE_SCHEMA = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: resume.name, url: `${resume.links.site}/` });
+// Tells Google the site name to show in search results instead of "Vercel", with the domain as the fallback
+const WEBSITE_SCHEMA = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: resume.name, alternateName: new URL(resume.links.site).hostname, url: `${resume.links.site}/` });
 
 // Applies saved toggles (see Toggle) before first paint
 const RESTORE_PREFERENCES = `try{for(const n of['animations','view']){const v=localStorage.getItem('catie:'+n);if(v)document.documentElement.dataset[n]=v}}catch(e){}`;
@@ -82,7 +82,7 @@ export default function ResumePage() {
                     </section>
 
                     <section id="experience" className={styles.clouds} aria-labelledby="experience-title">
-                        <h2 id="experience-title">Experience<span>~ up in the clouds ~</span></h2>
+                        <h2 id="experience-title">Experience <span>~ up in the clouds ~</span></h2>
                         <ol>
                             {resume.experience.map((role, i) => (
                                 <li key={role.org} style={{ '--i': i } as React.CSSProperties}>
@@ -106,7 +106,7 @@ export default function ResumePage() {
 
                     <section id="education" className={styles.roots} aria-labelledby="education-title">
                         <div className={styles.critters} aria-hidden="true"><SoilCritters /></div>
-                        <h2 id="education-title">Education<span>~ where I grew from ~</span></h2>
+                        <h2 id="education-title">Education <span>~ where I grew from ~</span></h2>
                         <div className={styles.degree}>
                             <h3>{education.school}</h3>
                             <p>{education.degree} · {education.years}</p>
