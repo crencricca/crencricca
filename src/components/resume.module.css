@@ -253,7 +253,7 @@
 }
 
 .clouds h3 a {
-	color: var(--color-accent);
+	color: #aa5556; /* --color-accent, dark enough to read on white */
 }
 
 .clouds h3 a:hover {
