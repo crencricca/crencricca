@@ -17,18 +17,18 @@ export default function Garden() {
     const [hovered, setHovered] = React.useState<Project>();
     const [open, setOpen] = React.useState<Project>();
     const [near, setNear] = React.useState(false);
-    const section = React.useRef<HTMLElement>(null);
+    const bed = React.useRef<HTMLUListElement>(null);
     const dialog = React.useRef<HTMLDialogElement>(null);
 
-    // Fetch the screenshots once the garden is close, so they're ready before a card opens
+    // Fetch the screenshots once the flowers are close, so they're ready before a card opens
     React.useEffect(() => {
-        const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '200px' });
-        observer.observe(section.current!);
+        const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '400px' });
+        observer.observe(bed.current!);
         return () => observer.disconnect();
     }, []);
 
     return (
-        <section ref={section} id="projects" className={styles.garden} aria-labelledby="projects-title">
+        <section id="projects" className={styles.garden} aria-labelledby="projects-title">
             <h2 id="projects-title">Projects<span>~ skills on the breeze, projects in the garden ~</span></h2>
             <ul className={styles.seeds} aria-label="Skills">
                 {resume.skills.map((skill, i) => (
@@ -37,7 +37,7 @@ export default function Garden() {
                     </li>
                 ))}
             </ul>
-            <ul className={styles.bed}>
+            <ul ref={bed} className={styles.bed}>
                 {resume.projects.map((project, i) => (
                     <li key={project.slug} data-tier={project.tier}>
                         <button
